@@ -1,0 +1,48 @@
+name: Resumo semanal
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Enviar também ao canal público?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  resumo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar e enviar o resumo
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EVENTO: ${{ github.event_name }}
+          USAR_CANAL: ${{ inputs.canal }}
+        run: |
+          if [ "$EVENTO" = "schedule" ] || [ "$USAR_CANAL" = "true" ]; then
+            python dormant_tracker.py resumo --years 5 --canal
+          else
+            python dormant_tracker.py resumo --years 5
+          fi
+
+      - name: Salvar o ponto de comparação
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f resumo.json ]; then git add resumo.json; fi
+          git diff --staged --quiet || (git commit -m "atualiza resumo" && git push)
