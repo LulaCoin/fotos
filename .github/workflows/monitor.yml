@@ -22,13 +22,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Tabela de carteiras (só em execução manual)
+      - name: Gerar tabela (só em execução manual)
         if: github.event_name == 'workflow_dispatch'
         run: |
-          echo '### Situação das carteiras' >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          python dormant_tracker.py scan --years 5 >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "Atualizado em: $(date -u '+%Y-%m-%d %H:%M UTC')" > tabela.txt
+          python dormant_tracker.py scan --years 5 >> tabela.txt
 
       - name: Verificar carteiras
         env:
@@ -41,4 +39,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state.json
+          if [ -f tabela.txt ]; then git add tabela.txt; fi
           git diff --staged --quiet || (git commit -m "atualiza estado" && git push)
