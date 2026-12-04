@@ -2,6 +2,11 @@ name: Simular alerta
 
 on:
   workflow_dispatch:
+    inputs:
+      canal:
+        description: "Enviar também ao canal público?"
+        type: boolean
+        default: false
 
 jobs:
   simular:
@@ -17,4 +22,10 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python dormant_tracker.py simulate --years 5
+          USAR_CANAL: ${{ inputs.canal }}
+        run: |
+          if [ "$USAR_CANAL" = "true" ]; then
+            python dormant_tracker.py simulate --years 5 --canal
+          else
+            python dormant_tracker.py simulate --years 5
+          fi
