@@ -13,6 +13,7 @@ Uso:
   python dormant_tracker.py discover --file candidatos.txt   # busca a partir de uma lista sua
   python dormant_tracker.py simulate            # manda um alerta de teste (marcado como SIMULAÇÃO)
   python dormant_tracker.py simulate --canal    # idem, e também posta no canal público
+  python dormant_tracker.py resumo [--canal]    # resumo semanal (no canal só com --canal)
 
 As carteiras vigiadas vêm de watchlist.txt (sua lista) e dormentes.txt (achadas pelo discover).
 Alertas no Telegram (opcional): defina TELEGRAM_TOKEN e TELEGRAM_CHAT_ID no ambiente.
@@ -38,6 +39,7 @@ WATCHLIST = HERE / "watchlist.txt"
 DORMENTES = HERE / "dormentes.txt"
 STATE = HERE / "state.json"
 CANAL_FILE = HERE / "canal.txt"
+RESUMO_FILE = HERE / "resumo.json"
 ADDR_RE = re.compile(r"/address/((?:[13][a-km-zA-HJ-NP-Z1-9]{25,34})|(?:bc1[a-z0-9]{20,87}))/")
 
 
@@ -327,6 +329,64 @@ def cmd_simulate(args):
     raise SystemExit("Não achei uma carteira adequada para simular.")
 
 
+def mensagem_resumo(dorm, price, years, acordaram=None):
+    curto = lambda a: f"{a[:6]}…{a[-4:]}"
+    total = sum(b for _, b, _ in dorm)
+    linhas = ["📊 Resumo semanal: carteiras dormentes de Bitcoin", ""]
+    linhas.append(f"Monitoradas: {len(dorm)} carteiras paradas há {fmt_num(years, 0)}+ anos")
+    soma = f"Saldo somado: {fmt_num(total, 0)} BTC"
+    if price:
+        soma += f" (≈ R$ {fmt_num(total * price / 1e9, 1)} bilhões)"
+    linhas.append(soma)
+    velha = max(dorm, key=lambda x: x[2])
+    linhas.append(f"Mais antiga: {curto(velha[0])}, parada há {fmt_num(velha[2], 1)} anos")
+    linhas += ["", "Maiores saldos:"]
+    for i, (a, b, idle) in enumerate(sorted(dorm, key=lambda x: x[1], reverse=True)[:3], 1):
+        linhas.append(f"{i}) {curto(a)}: {fmt_num(b, 0)} BTC, parada há {fmt_num(idle, 1)} anos")
+    if acordaram is not None:
+        linhas.append("")
+        if acordaram:
+            lista = ", ".join(curto(a) for a in acordaram[:5])
+            linhas.append(f"🚨 Desde o último resumo, {len(acordaram)} carteira(s) saiu(ram) da lista por voltar a gastar: {lista}")
+        else:
+            linhas.append("✅ Desde o último resumo, nenhuma carteira da lista se mexeu.")
+    linhas += ["", "Quando alguma delas gastar fundos, o alerta sai aqui."]
+    return "\n".join(linhas)
+
+
+def cmd_resumo(args):
+    """Resumo semanal das carteiras dormentes (usa o state.json para a idade, 1 consulta por carteira)."""
+    state = load_state()
+    dorm = []
+    for addr, label in load_watchlist():
+        st = state.get(addr)
+        if not st or st.get("idle_since") is None:
+            continue
+        idle = years_idle(st["idle_since"])
+        if idle < args.years:
+            continue
+        try:
+            info = fetch_info(addr)
+        except Exception as e:
+            print(f"Erro em {addr}: {e}")
+            continue
+        if info["balance"] >= args.min_btc:
+            dorm.append((addr, info["balance"], idle))
+        time.sleep(PAUSE)
+    if not dorm:
+        raise SystemExit("Nenhuma carteira dormente no state.json ainda (rode o check primeiro).")
+    anterior = None
+    if RESUMO_FILE.exists():
+        anterior = set(json.loads(RESUMO_FILE.read_text()).get("dormentes", []))
+    atuais = {a for a, _, _ in dorm}
+    acordaram = sorted(anterior - atuais) if anterior is not None else None
+    msg = mensagem_resumo(dorm, btc_price_brl(), args.years, acordaram)
+    notify(msg, canal=args.canal)
+    RESUMO_FILE.write_text(
+        json.dumps({"data": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "dormentes": sorted(atuais)}, indent=2)
+    )
+
+
 def rich_list_candidates(pages):
     found = {}
     for p in range(pages):
@@ -391,16 +451,16 @@ def cmd_discover(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["scan", "check", "watch", "discover", "simulate"])
+    p.add_argument("command", choices=["scan", "check", "watch", "discover", "simulate", "resumo"])
     p.add_argument("--years", type=float, default=5, help="anos sem gastar para considerar dormente")
     p.add_argument("--min-btc", type=float, default=1, help="saldo mínimo em BTC")
     p.add_argument("--interval", type=int, default=900, help="segundos entre verificações (watch)")
     p.add_argument("--pages", type=int, default=12, help="páginas do ranking (100 endereços cada) no discover")
     p.add_argument("--file", help="arquivo com endereços candidatos para o discover")
-    p.add_argument("--canal", action="store_true", help="no simulate, enviar também ao canal público")
+    p.add_argument("--canal", action="store_true", help="no simulate e no resumo, enviar também ao canal público")
     p.add_argument("--segwit", action="store_true", help="no discover, incluir endereços bc1 (mais novos)")
     args = p.parse_args()
-    {"scan": cmd_scan, "check": cmd_check, "watch": cmd_watch, "discover": cmd_discover, "simulate": cmd_simulate}[args.command](args)
+    {"scan": cmd_scan, "check": cmd_check, "watch": cmd_watch, "discover": cmd_discover, "simulate": cmd_simulate, "resumo": cmd_resumo}[args.command](args)
 
 
 if __name__ == "__main__":
