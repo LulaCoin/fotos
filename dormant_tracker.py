@@ -12,9 +12,11 @@ Uso:
   python dormant_tracker.py discover            # busca carteiras dormentes no ranking das maiores
   python dormant_tracker.py discover --file candidatos.txt   # busca a partir de uma lista sua
   python dormant_tracker.py simulate            # manda um alerta de teste (marcado como SIMULAÇÃO)
+  python dormant_tracker.py simulate --canal    # idem, e também posta no canal público
 
 As carteiras vigiadas vêm de watchlist.txt (sua lista) e dormentes.txt (achadas pelo discover).
 Alertas no Telegram (opcional): defina TELEGRAM_TOKEN e TELEGRAM_CHAT_ID no ambiente.
+Canal público (opcional): escreva o @nome do canal em canal.txt (o bot precisa ser administrador).
 """
 import argparse
 import json
@@ -35,6 +37,7 @@ HERE = Path(__file__).parent
 WATCHLIST = HERE / "watchlist.txt"
 DORMENTES = HERE / "dormentes.txt"
 STATE = HERE / "state.json"
+CANAL_FILE = HERE / "canal.txt"
 ADDR_RE = re.compile(r"/address/((?:[13][a-km-zA-HJ-NP-Z1-9]{25,34})|(?:bc1[a-z0-9]{20,87}))/")
 
 
@@ -156,16 +159,65 @@ def btc_price_brl():
         return None
 
 
-def notify(msg):
-    print(f"\n🚨 {msg}\n")
+def fmt_num(x, casas=0):
+    """Formata número no padrão brasileiro (1.234,56)."""
+    t = f"{x:,.{casas}f}"
+    return t.replace(",", "§").replace(".", ",").replace("§", ".")
+
+
+def mensagem_alerta(addr, label, idle, moved, restante, price, prefixo=""):
+    linhas = [f"{prefixo}🚨 Carteira dormente de Bitcoin se mexeu!", ""]
+    if label and not label.startswith("dormente:"):
+        linhas.append(f"Carteira: {label}")
+    linhas.append(f"Endereço: {addr[:6]}…{addr[-4:]}")
+    linhas.append(f"Parada há {fmt_num(idle, 1)} anos sem gastar")
+    saiu = f"Saiu agora: {fmt_num(moved, 4)} BTC"
+    if price:
+        saiu += f" (≈ R$ {fmt_num(moved * price)})"
+    linhas.append(saiu)
+    linhas.append(f"Saldo restante: {fmt_num(restante, 4)} BTC")
+    linhas += ["", f"🔎 https://blockstream.info/address/{addr}"]
+    return "\n".join(linhas)
+
+
+def canal_id():
+    """Canal público (ex.: @meucanal): variável TELEGRAM_CHANNEL ou primeira linha do canal.txt."""
+    env = (os.getenv("TELEGRAM_CHANNEL") or "").strip()
+    if env:
+        return env
+    for linha in read_raw(CANAL_FILE):
+        return linha
+    return ""
+
+
+def read_raw(path):
+    if not path.exists():
+        return []
+    return [l.strip() for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]
+
+
+def _enviar(token, chat, texto):
+    try:
+        data = urllib.parse.urlencode({"chat_id": chat, "text": texto}).encode()
+        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20)
+        return True
+    except urllib.error.HTTPError as e:
+        corpo = e.read().decode("utf-8", "replace")[:200]
+        print(f"(Telegram recusou o envio para {chat}: {e.code} {corpo})")
+    except Exception as e:
+        print(f"(falha ao enviar para o Telegram: {e})")
+    return False
+
+
+def notify(msg, canal=True):
+    print(f"\n{msg}\n")
     token = (os.getenv("TELEGRAM_TOKEN") or "").strip()
     chat = (os.getenv("TELEGRAM_CHAT_ID") or "").strip()
     if token and chat:
-        try:
-            data = urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode()
-            urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20)
-        except Exception as e:
-            print(f"(falha ao enviar para o Telegram: {e})")
+        _enviar(token, chat, msg)
+    destino = canal_id()
+    if token and destino and canal:
+        _enviar(token, destino, msg + "\n\n⚠️ Informativo, não é recomendação de investimento.")
 
 
 # ---------------------------------------------------------------- comandos
@@ -224,11 +276,9 @@ def check_once(args, state, items=None):
                 if idle is not None and idle >= args.years:
                     price = btc_price_brl()
                     moved = (info["spent"] - prev["spent"]) / SAT
-                    valor = f" (≈ R$ {moved * price:,.0f})" if price else ""
                     notify(
-                        f"{prefixo}Carteira dormente ACORDOU: {label or addr}\n"
-                        f"Parada há {idle:.1f} anos. Saíram {moved:.4f} BTC{valor}.\n"
-                        f"https://blockstream.info/address/{addr}"
+                        mensagem_alerta(addr, label, idle, moved, info["balance"], price, prefixo),
+                        canal=(not prefixo) or getattr(args, "canal", False),
                     )
             state[addr] = {"spent": info["spent"], "idle_since": act["idle_since"]}
         time.sleep(PAUSE)
@@ -347,6 +397,7 @@ def main():
     p.add_argument("--interval", type=int, default=900, help="segundos entre verificações (watch)")
     p.add_argument("--pages", type=int, default=12, help="páginas do ranking (100 endereços cada) no discover")
     p.add_argument("--file", help="arquivo com endereços candidatos para o discover")
+    p.add_argument("--canal", action="store_true", help="no simulate, enviar também ao canal público")
     p.add_argument("--segwit", action="store_true", help="no discover, incluir endereços bc1 (mais novos)")
     args = p.parse_args()
     {"scan": cmd_scan, "check": cmd_check, "watch": cmd_watch, "discover": cmd_discover, "simulate": cmd_simulate}[args.command](args)
