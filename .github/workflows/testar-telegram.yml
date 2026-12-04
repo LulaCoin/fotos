@@ -1,0 +1,28 @@
+name: Testar Telegram
+
+on:
+  workflow_dispatch:
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar mensagem de teste
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          TOKEN=$(printf '%s' "$TELEGRAM_TOKEN" | tr -d '[:space:]')
+          CHAT=$(printf '%s' "$TELEGRAM_CHAT_ID" | tr -d '[:space:]')
+          if [ -z "$TOKEN" ]; then echo "ERRO: o secret TELEGRAM_TOKEN está vazio ou não existe"; exit 1; fi
+          if [ -z "$CHAT" ]; then echo "ERRO: o secret TELEGRAM_CHAT_ID está vazio ou não existe"; exit 1; fi
+          echo "Tamanho do token: ${#TOKEN} caracteres (o normal é cerca de 46)"
+          echo "Tamanho do chat id: ${#CHAT} caracteres"
+          echo "--- getMe (confere o token) ---"
+          curl -sS "https://api.telegram.org/bot${TOKEN}/getMe"; echo
+          echo "--- sendMessage (envia o teste) ---"
+          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" \
+            --data-urlencode "text=✅ Teste ok: os alertas de carteiras dormentes vão chegar aqui." \
+            | tee resposta.json; echo
+          grep -q '"ok":true' resposta.json
