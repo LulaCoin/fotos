@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-Rastreador de carteiras Bitcoin dormentes + alerta de movimentação.
+Rastreador de carteiras Bitcoin dormentes + alerta de movimentação (v0.2).
 
 Só usa a biblioteca padrão do Python (3.8+). Dados via API pública da Blockstream.
+"Dormente" = carteira com saldo que NÃO GASTA há X anos (receber depósitos não conta).
 
 Uso:
-  python dormant_tracker.py scan            # mostra o status de todas as carteiras da watchlist
-  python dormant_tracker.py watch           # monitora e avisa quando uma carteira dormente GASTA fundos
-  python dormant_tracker.py watch --interval 600 --years 5
-  python dormant_tracker.py check           # uma verificação só (usado pelo GitHub Actions)
+  python dormant_tracker.py scan                # tabela com a situação de cada carteira
+  python dormant_tracker.py check               # uma verificação só (usado pelo GitHub Actions)
+  python dormant_tracker.py watch               # fica rodando e avisa quando uma dormente GASTA
+  python dormant_tracker.py discover            # busca carteiras dormentes no ranking das maiores
+  python dormant_tracker.py discover --file candidatos.txt   # busca a partir de uma lista sua
 
+As carteiras vigiadas vêm de watchlist.txt (sua lista) e dormentes.txt (achadas pelo discover).
 Alertas no Telegram (opcional): defina TELEGRAM_TOKEN e TELEGRAM_CHAT_ID no ambiente.
 """
 import argparse
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -23,20 +27,25 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://blockstream.info/api"
+RICH_LIST = "https://www.bitcoin.com/explorer/btc/rich-list/"
 SAT = 100_000_000
+PAUSE = 0.6
 HERE = Path(__file__).parent
 WATCHLIST = HERE / "watchlist.txt"
+DORMENTES = HERE / "dormentes.txt"
 STATE = HERE / "state.json"
+ADDR_RE = re.compile(r"/address/((?:[13][a-km-zA-HJ-NP-Z1-9]{25,34})|(?:bc1[a-z0-9]{20,87}))/")
 
 
-def get_json(url, retries=4):
+# ---------------------------------------------------------------- rede
+def _open(url, retries=4):
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "dormant-tracker/0.1"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                return json.load(r)
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (dormant-tracker/0.2)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
-            if e.code == 429:  # limite de requisições: espera e tenta de novo
+            if e.code in (429, 502, 503):  # limite de requisições / instabilidade: espera e tenta de novo
                 time.sleep(5 * (i + 1))
                 continue
             raise
@@ -45,51 +54,105 @@ def get_json(url, retries=4):
     raise RuntimeError(f"Falha ao acessar {url}")
 
 
-def load_watchlist():
+def get_json(url):
+    return json.loads(_open(url))
+
+
+def get_text(url):
+    return _open(url)
+
+
+# ---------------------------------------------------------------- listas
+def read_list(path):
     items = []
-    for line in WATCHLIST.read_text(encoding="utf-8").splitlines():
+    if not path.exists():
+        return items
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
         addr, _, label = line.partition("#")
-        items.append((addr.strip(), label.strip()))
+        if addr.strip():
+            items.append((addr.strip(), label.strip()))
     return items
 
 
-def fetch_address(addr):
+def load_watchlist():
+    seen, items = set(), []
+    for addr, label in read_list(WATCHLIST) + read_list(DORMENTES):
+        if addr not in seen:
+            seen.add(addr)
+            items.append((addr, label))
+    return items
+
+
+# ---------------------------------------------------------------- dados da carteira
+def fetch_info(addr):
+    """Saldo e total já gasto (1 consulta)."""
     info = get_json(f"{API}/address/{addr}")
     cs, ms = info["chain_stats"], info["mempool_stats"]
     funded = cs["funded_txo_sum"] + ms["funded_txo_sum"]
     spent = cs["spent_txo_sum"] + ms["spent_txo_sum"]
-    txs = get_json(f"{API}/address/{addr}/txs")
-    confirmed = [t["status"]["block_time"] for t in txs if t["status"].get("confirmed")]
-    return {
-        "balance": (funded - spent) / SAT,
-        "funded": funded,
-        "spent": spent,
-        "last_ts": max(confirmed) if confirmed else None,
-        "pending": any(not t["status"].get("confirmed") for t in txs),
-    }
+    return {"balance": (funded - spent) / SAT, "spent": spent}
+
+
+def _spends(tx, addr):
+    return any((v.get("prevout") or {}).get("scriptpubkey_address") == addr for v in tx.get("vin", []))
+
+
+def fetch_activity(addr, max_pages=12):
+    """
+    Descobre quando a carteira gastou pela última vez.
+    Devolve last_spend (ou None), first_seen (1ª transação, só se leu o histórico todo)
+    e idle_since: data do último gasto, ou da 1ª transação se nunca gastou, ou None se indeterminado.
+    """
+    url = f"{API}/address/{addr}/txs"
+    last_spend, oldest, exhausted = None, None, False
+    for _ in range(max_pages):
+        txs = get_json(url)
+        confirmed = [t for t in txs if t["status"].get("confirmed")]
+        for t in txs:
+            if _spends(t, addr):
+                ts = t["status"]["block_time"] if t["status"].get("confirmed") else int(time.time())
+                last_spend = max(last_spend or 0, ts)
+        if last_spend:
+            break  # as transações vêm da mais nova para a mais antiga
+        if confirmed:
+            oldest = confirmed[-1]["status"]["block_time"]
+        if len(confirmed) < 25:
+            exhausted = True
+            break
+        url = f"{API}/address/{addr}/txs/chain/{confirmed[-1]['txid']}"
+        time.sleep(0.4)
+    first_seen = oldest if exhausted else None
+    idle_since = last_spend or first_seen
+    return {"last_spend": last_spend, "first_seen": first_seen, "idle_since": idle_since}
+
+
+def analyze(addr):
+    d = fetch_info(addr)
+    d.update(fetch_activity(addr))
+    return d
+
+
+def years_idle(ts):
+    return None if ts is None else (time.time() - ts) / (365.25 * 24 * 3600)
+
+
+def is_dormant(d, years, min_btc):
+    idle = years_idle(d["idle_since"])
+    return idle is not None and idle >= years and d["balance"] >= min_btc
+
+
+def fmt_date(ts):
+    return "-" if ts is None else datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
 
 
 def btc_price_brl():
     try:
-        d = get_json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl")
-        return d["bitcoin"]["brl"]
+        return get_json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl")["bitcoin"]["brl"]
     except Exception:
         return None
-
-
-def years_idle(ts):
-    if ts is None:
-        return None
-    return (time.time() - ts) / (365.25 * 24 * 3600)
-
-
-def fmt_date(ts):
-    if ts is None:
-        return "-"
-    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
 
 
 def notify(msg):
@@ -103,52 +166,69 @@ def notify(msg):
             print(f"(falha ao enviar para o Telegram: {e})")
 
 
+# ---------------------------------------------------------------- comandos
 def cmd_scan(args):
     price = btc_price_brl()
     rows = []
     for addr, label in load_watchlist():
         try:
-            d = fetch_address(addr)
+            d = analyze(addr)
         except Exception as e:
             print(f"Erro em {addr}: {e}")
             continue
-        yrs = years_idle(d["last_ts"])
-        dormant = yrs is not None and yrs >= args.years and d["balance"] >= args.min_btc
-        rows.append((addr, label, d["balance"], d["last_ts"], yrs, dormant))
-        time.sleep(0.6)
-    rows.sort(key=lambda r: r[2], reverse=True)
-    print(f"\n{'ENDEREÇO':36} {'BTC':>14} {'ÚLT. ATIV.':>11} {'ANOS':>5}  STATUS    RÓTULO")
-    for addr, label, bal, ts, yrs, dormant in rows:
+        rows.append((addr, label, d))
+        time.sleep(PAUSE)
+    rows.sort(key=lambda r: r[2]["balance"], reverse=True)
+    print(f"\n{'ENDEREÇO':36} {'BTC':>14} {'ÚLT. GASTO':>12} {'ANOS':>5}  {'STATUS':10} RÓTULO")
+    for addr, label, d in rows:
+        yrs = years_idle(d["idle_since"])
+        if d["last_spend"]:
+            gasto = fmt_date(d["last_spend"])
+        elif d["first_seen"]:
+            gasto = "nunca"
+        else:
+            gasto = "?"
         yrs_s = f"{yrs:.1f}" if yrs is not None else "-"
-        status = "DORMENTE" if dormant else "ativa"
-        print(f"{addr[:34]:36} {bal:14.4f} {fmt_date(ts):>11} {yrs_s:>5}  {status:9} {label}")
-        if price and dormant:
-            print(f"{'':36} ≈ R$ {bal * price:,.0f}")
-    print()
+        if yrs is None:
+            status = "indeterm."
+        elif is_dormant(d, args.years, args.min_btc):
+            status = "DORMENTE"
+        else:
+            status = "ativa"
+        print(f"{addr[:34]:36} {d['balance']:14.4f} {gasto:>12} {yrs_s:>5}  {status:10} {label}")
+        if price and status == "DORMENTE":
+            print(f"{'':36} ≈ R$ {d['balance'] * price:,.0f}")
+    print("\n(ÚLT. GASTO 'nunca' = nunca gastou; ANOS conta desde a 1ª transação nesse caso)\n")
 
 
 def check_once(args, state):
     """Verifica todas as carteiras uma vez, dispara alertas e devolve o estado atualizado."""
     for addr, label in load_watchlist():
         try:
-            d = fetch_address(addr)
+            info = fetch_info(addr)
         except Exception as e:
             print(f"Erro em {addr}: {e}")
             continue
         prev = state.get(addr)
-        if prev and d["spent"] > prev["spent"]:
-            idle = years_idle(prev["last_ts"])
-            if idle is not None and idle >= args.years:
-                price = btc_price_brl()
-                moved = (d["spent"] - prev["spent"]) / SAT
-                valor = f" (≈ R$ {moved * price:,.0f})" if price else ""
-                notify(
-                    f"Carteira dormente ACORDOU: {label or addr}\n"
-                    f"Parada há {idle:.1f} anos. Saíram {moved:.4f} BTC{valor}.\n"
-                    f"https://blockstream.info/address/{addr}"
-                )
-        state[addr] = {"spent": d["spent"], "last_ts": d["last_ts"] or (prev or {}).get("last_ts")}
-        time.sleep(0.6)
+        if prev is None or "idle_since" not in prev or info["spent"] != prev["spent"]:
+            try:
+                act = fetch_activity(addr)
+            except Exception as e:
+                print(f"Erro em {addr}: {e}")
+                continue
+            if prev and "idle_since" in prev and info["spent"] > prev["spent"]:
+                idle = years_idle(prev["idle_since"])
+                if idle is not None and idle >= args.years:
+                    price = btc_price_brl()
+                    moved = (info["spent"] - prev["spent"]) / SAT
+                    valor = f" (≈ R$ {moved * price:,.0f})" if price else ""
+                    notify(
+                        f"Carteira dormente ACORDOU: {label or addr}\n"
+                        f"Parada há {idle:.1f} anos. Saíram {moved:.4f} BTC{valor}.\n"
+                        f"https://blockstream.info/address/{addr}"
+                    )
+            state[addr] = {"spent": info["spent"], "idle_since": act["idle_since"]}
+        time.sleep(PAUSE)
     return state
 
 
@@ -161,28 +241,92 @@ def save_state(state):
 
 
 def cmd_check(args):
-    """Uma única verificação (ideal para GitHub Actions / agendadores)."""
     save_state(check_once(args, load_state()))
     print("Verificação concluída.")
 
 
 def cmd_watch(args):
     state = load_state()
-    print(f"Monitorando a cada {args.interval}s (dormente = {args.years}+ anos sem atividade). Ctrl+C para sair.")
+    print(f"Monitorando a cada {args.interval}s (dormente = {args.years}+ anos sem gastar). Ctrl+C para sair.")
     while True:
         state = check_once(args, state)
         save_state(state)
         time.sleep(args.interval)
 
 
+def rich_list_candidates(pages):
+    found = {}
+    for p in range(pages):
+        url = RICH_LIST if p == 0 else f"{RICH_LIST}?offset={p * 100}"
+        try:
+            html = get_text(url)
+        except Exception as e:
+            if p == 0:
+                raise SystemExit(
+                    f"Não consegui abrir o ranking ({e}).\n"
+                    "Alternativa: coloque endereços num arquivo e rode: discover --file candidatos.txt"
+                )
+            print(f"Parei na página {p + 1}: {e}")
+            break
+        addrs = list(dict.fromkeys(ADDR_RE.findall(html)))
+        if not addrs:
+            print(f"Página {p + 1} sem endereços; parando.")
+            break
+        for a in addrs:
+            found[a] = True
+        print(f"Ranking, página {p + 1}: {len(addrs)} endereços")
+        time.sleep(1)
+    return list(found)
+
+
+def cmd_discover(args):
+    known = {a for a, _ in load_watchlist()}
+    if args.file:
+        cands = [a for a, _ in read_list(Path(args.file))]
+    else:
+        cands = rich_list_candidates(args.pages)
+    if not args.segwit:
+        cands = [a for a in cands if a[0] in "13"]  # carteiras antigas (1... e 3...)
+    cands = [a for a in cands if a not in known]
+    print(f"{len(cands)} candidatas para analisar (isso leva um tempo).")
+    if not DORMENTES.exists():
+        DORMENTES.write_text(
+            "# Carteiras dormentes achadas pelo comando discover (uma por linha)\n", encoding="utf-8"
+        )
+    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    achadas = 0
+    for i, addr in enumerate(cands, 1):
+        try:
+            info = fetch_info(addr)
+            if info["balance"] < args.min_btc:
+                continue
+            d = {**info, **fetch_activity(addr)}
+        except Exception as e:
+            print(f"Erro em {addr}: {e}")
+            continue
+        if is_dormant(d, args.years, args.min_btc):
+            achadas += 1
+            idle = years_idle(d["idle_since"])
+            with DORMENTES.open("a", encoding="utf-8") as f:
+                f.write(f"{addr}  # dormente: {idle:.1f} anos sem gastar, {d['balance']:.2f} BTC (achada em {hoje})\n")
+            print(f"✔ {addr}  {d['balance']:.2f} BTC, {idle:.1f} anos")
+        if i % 25 == 0:
+            print(f"... {i}/{len(cands)} analisadas, {achadas} dormentes")
+        time.sleep(PAUSE)
+    print(f"Pronto: {achadas} carteiras dormentes salvas em dormentes.txt")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["scan", "watch", "check"])
-    p.add_argument("--years", type=float, default=5, help="anos sem atividade para considerar dormente")
-    p.add_argument("--min-btc", type=float, default=1, help="saldo mínimo em BTC para listar como dormente")
+    p.add_argument("command", choices=["scan", "check", "watch", "discover"])
+    p.add_argument("--years", type=float, default=5, help="anos sem gastar para considerar dormente")
+    p.add_argument("--min-btc", type=float, default=1, help="saldo mínimo em BTC")
     p.add_argument("--interval", type=int, default=900, help="segundos entre verificações (watch)")
+    p.add_argument("--pages", type=int, default=12, help="páginas do ranking (100 endereços cada) no discover")
+    p.add_argument("--file", help="arquivo com endereços candidatos para o discover")
+    p.add_argument("--segwit", action="store_true", help="no discover, incluir endereços bc1 (mais novos)")
     args = p.parse_args()
-    {"scan": cmd_scan, "watch": cmd_watch, "check": cmd_check}[args.command](args)
+    {"scan": cmd_scan, "check": cmd_check, "watch": cmd_watch, "discover": cmd_discover}[args.command](args)
 
 
 if __name__ == "__main__":
