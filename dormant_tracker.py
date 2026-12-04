@@ -11,6 +11,7 @@ Uso:
   python dormant_tracker.py watch               # fica rodando e avisa quando uma dormente GASTA
   python dormant_tracker.py discover            # busca carteiras dormentes no ranking das maiores
   python dormant_tracker.py discover --file candidatos.txt   # busca a partir de uma lista sua
+  python dormant_tracker.py simulate            # manda um alerta de teste (marcado como SIMULAÇÃO)
 
 As carteiras vigiadas vêm de watchlist.txt (sua lista) e dormentes.txt (achadas pelo discover).
 Alertas no Telegram (opcional): defina TELEGRAM_TOKEN e TELEGRAM_CHAT_ID no ambiente.
@@ -157,7 +158,8 @@ def btc_price_brl():
 
 def notify(msg):
     print(f"\n🚨 {msg}\n")
-    token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    token = (os.getenv("TELEGRAM_TOKEN") or "").strip()
+    chat = (os.getenv("TELEGRAM_CHAT_ID") or "").strip()
     if token and chat:
         try:
             data = urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode()
@@ -201,9 +203,10 @@ def cmd_scan(args):
     print("\n(ÚLT. GASTO 'nunca' = nunca gastou; ANOS conta desde a 1ª transação nesse caso)\n")
 
 
-def check_once(args, state):
+def check_once(args, state, items=None):
     """Verifica todas as carteiras uma vez, dispara alertas e devolve o estado atualizado."""
-    for addr, label in load_watchlist():
+    prefixo = "[SIMULAÇÃO] " if getattr(args, "simulacao", False) else ""
+    for addr, label in (items if items is not None else load_watchlist()):
         try:
             info = fetch_info(addr)
         except Exception as e:
@@ -223,7 +226,7 @@ def check_once(args, state):
                     moved = (info["spent"] - prev["spent"]) / SAT
                     valor = f" (≈ R$ {moved * price:,.0f})" if price else ""
                     notify(
-                        f"Carteira dormente ACORDOU: {label or addr}\n"
+                        f"{prefixo}Carteira dormente ACORDOU: {label or addr}\n"
                         f"Parada há {idle:.1f} anos. Saíram {moved:.4f} BTC{valor}.\n"
                         f"https://blockstream.info/address/{addr}"
                     )
@@ -252,6 +255,26 @@ def cmd_watch(args):
         state = check_once(args, state)
         save_state(state)
         time.sleep(args.interval)
+
+
+def cmd_simulate(args):
+    """Simula o despertar de uma carteira dormente para testar o alerta (não altera state.json)."""
+    items = read_list(DORMENTES) or load_watchlist()
+    if not items:
+        raise SystemExit("Nenhuma carteira na lista para simular.")
+    for addr, label in items[:15]:
+        info = fetch_info(addr)
+        if info["spent"] <= 0:
+            continue  # precisa ter gasto algo no passado para simular uma saída
+        act = fetch_activity(addr)
+        if act["idle_since"] is None:
+            continue
+        fake = {addr: {"spent": max(info["spent"] - SAT, 0), "idle_since": act["idle_since"]}}
+        args.simulacao = True
+        check_once(args, fake, items=[(addr, label)])
+        print("Simulação concluída.")
+        return
+    raise SystemExit("Não achei uma carteira adequada para simular.")
 
 
 def rich_list_candidates(pages):
@@ -318,7 +341,7 @@ def cmd_discover(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["scan", "check", "watch", "discover"])
+    p.add_argument("command", choices=["scan", "check", "watch", "discover", "simulate"])
     p.add_argument("--years", type=float, default=5, help="anos sem gastar para considerar dormente")
     p.add_argument("--min-btc", type=float, default=1, help="saldo mínimo em BTC")
     p.add_argument("--interval", type=int, default=900, help="segundos entre verificações (watch)")
@@ -326,7 +349,7 @@ def main():
     p.add_argument("--file", help="arquivo com endereços candidatos para o discover")
     p.add_argument("--segwit", action="store_true", help="no discover, incluir endereços bc1 (mais novos)")
     args = p.parse_args()
-    {"scan": cmd_scan, "check": cmd_check, "watch": cmd_watch, "discover": cmd_discover}[args.command](args)
+    {"scan": cmd_scan, "check": cmd_check, "watch": cmd_watch, "discover": cmd_discover, "simulate": cmd_simulate}[args.command](args)
 
 
 if __name__ == "__main__":
