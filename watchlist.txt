@@ -1,3 +1,4 @@
-# Um endereço por linha, rótulo opcional depois de #
+# Um endereço por linha, rótulo opcional depois de #assim:
+1ExemploDeEndereco... # carteira antiga de 2012
 # Adicione carteiras antigas de listas públicas de "rich list" / carteiras dormentes
 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa  # Endereço do bloco gênese (Satoshi)
