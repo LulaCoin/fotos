@@ -1,1 +1,33 @@
+name: Descobrir carteiras dormentes
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  descobrir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Procurar carteiras dormentes
+        run: python dormant_tracker.py discover --years 5 --min-btc 10
+
+      - name: Salvar resultado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f dormentes.txt ]; then git add dormentes.txt; fi
+          git diff --staged --quiet || (git commit -m "atualiza dormentes" && git push)
