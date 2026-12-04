@@ -22,6 +22,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Tabela de carteiras (só em execução manual)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo '### Situação das carteiras' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python dormant_tracker.py scan --years 5 >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Verificar carteiras
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
