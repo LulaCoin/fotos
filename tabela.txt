@@ -1,24 +1,398 @@
-Atualizado em: 2026-12-04 01:27 UTC
+Atualizado em: 2026-12-05 00:47 UTC
 
-ENDEREÇO                                        BTC  ÚLT. ATIV.  ANOS  STATUS    RÓTULO
-1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF       79957.2687  2026-11-11   0.1  ativa     rich list #9
-12ib7dApVFvg82TXKycWBNpN8kFyiAN1dr       31000.0765  2026-11-23   0.0  ativa     rich list #31
-12tkqA9xSoowkzoERHMWNKsTey55YEBqkv       28151.0602  2026-10-25   0.1  ativa     rich list #34
-3FsDiWdG76meMpdCLbVV4dUXhrFyaLrtxL       27242.7968  2026-11-23   0.0  ativa     rich list #35, 8 transações
-39eYrpgAgDhp4tTjrSb1ppZ5kdAc1ikBYw       26062.3850  2026-10-25   0.1  ativa     rich list #37
-1N7jWmv63mkMdsYzbNUVHbEYDQfcq1u8Yp       24051.7583  2026-10-25   0.1  ativa     rich list #39, 9 transações
-15cHRgVrGKz7qp2JL2N5mkB2MCFGLcnHxv       23769.5084  2026-11-30   0.0  ativa     rich list #41
-17rm2dvb439dZqyMe2d4D6AQJSgg6yeNRn       20008.0046  2026-10-27   0.1  ativa     rich list #43
-3HX6egtUnvcNk7UMbtHmUxMT2CJUNoucVU       19600.0030  2026-12-03   0.0  ativa     rich list #44, 11 transações
-34HpHYiyQwg69gFmCq2BGHjF1DZnZnBeBP       16306.6296  2026-10-25   0.1  ativa     rich list #50
-38rFtDdFpXc4y6XPbSnNd2UvveEt5Xms2E       16116.3168  2026-10-25   0.1  ativa     rich list #52, 5 transações
-1GR9qNz7zgtaW5HwwVpEJWMnGWhsbsieCG       15745.5622  2026-10-24   0.1  ativa     rich list #53
-3HCD9DUSmrjm4E4V4z8GpAY1P6Ao8MxLNE       15350.0451  2026-12-03   0.0  ativa     rich list #56, 1 transação
-35Uf66xQuAyha4HwACSLEWrjfANiQGvQub       14117.7524  2026-12-03   0.0  ativa     rich list #58
-1CNtkWbb4grh8xtb8mhoZ6armNE9PHgzA8       14001.3812  2026-12-03   0.0  ativa     rich list #59
-14FEEMRhaUwMbhf2rA1cFXmS1Zuk9nc9eq       10306.3472  2026-06-02   0.5  ativa     rich list #76, 1 transação
-1Ki3WTEEqTLPNsN5cGTsMkL2sJ4m5mdCXT       10000.0255  2026-11-09   0.1  ativa     rich list #82, ~10.000 BTC
-12HnxiXEeKUVjQRbMVTytsGWnzHd5LdGCt       10000.0078  2026-11-09   0.1  ativa     rich list #85, ~10.000 BTC
-1CY7fykRLWXeSbKB885Kr4KjQxmDdvW923       10000.0005  2026-11-21   0.0  ativa     rich list #93, ~10.000 BTC
-1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa          57.7229  2026-12-03   0.0  ativa     Endereço do bloco gênese (Satoshi)
+ENDEREÇO                                        BTC   ÚLT. GASTO  ANOS  STATUS     RÓTULO
+1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF       79957.2687            ?     -  indeterm.  rich list #9
+1LdRcdxfbSnmCYYNdeYpUnztiYzVfBEQeC       53880.0667        nunca  12.5  DORMENTE   dormente: 12.5 anos sem gastar, 53880.07 BTC (achada em 2026-12-04)
+                                     ≈ R$ 13,656,441,704
+1AC4fMwgY8j9onSbXEWeH6Zan8QGMSdmtA       51830.4020        nunca   8.9  DORMENTE   dormente: 8.9 anos sem gastar, 51830.40 BTC (achada em 2026-12-04)
+                                     ≈ R$ 13,136,933,683
+1LruNZjwamWJXThX2Y8C2d47QqhAkkc5os       44000.0882        nunca   7.0  DORMENTE   dormente: 7.0 anos sem gastar, 44000.09 BTC (achada em 2026-12-04)
+                                     ≈ R$ 11,152,262,344
+3LQUu4v9z6KNch71j7kbj8GPeAGUo1FW6a       37927.0784        nunca   5.1  DORMENTE   dormente: 5.1 anos sem gastar, 37927.08 BTC (achada em 2026-12-04)
+                                     ≈ R$ 9,612,997,286
+3FHNBLobJnbCTFTVakh5TXmEneyf5PT61B       31275.3527        nunca   5.4  DORMENTE   dormente: 5.4 anos sem gastar, 31275.35 BTC (achada em 2026-12-04)
+                                     ≈ R$ 7,927,050,905
+12ib7dApVFvg82TXKycWBNpN8kFyiAN1dr       31000.0765   2010-07-24  16.4  DORMENTE   rich list #31
+                                     ≈ R$ 7,857,279,385
+12tkqA9xSoowkzoERHMWNKsTey55YEBqkv       28151.0602        nunca  16.7  DORMENTE   rich list #34
+                                     ≈ R$ 7,135,167,731
+3FsDiWdG76meMpdCLbVV4dUXhrFyaLrtxL       27336.3846        nunca   0.9  ativa      rich list #35, 8 transações
+39eYrpgAgDhp4tTjrSb1ppZ5kdAc1ikBYw       26062.3850   2026-01-07   0.9  ativa      rich list #37
+15cHRgVrGKz7qp2JL2N5mkB2MCFGLcnHxv       24166.5084   2026-02-18   0.8  ativa      rich list #41
+1N7jWmv63mkMdsYzbNUVHbEYDQfcq1u8Yp       24051.7583        nunca   2.0  ativa      rich list #39, 9 transações
+17rm2dvb439dZqyMe2d4D6AQJSgg6yeNRn       20008.0046   2017-03-28   9.7  DORMENTE   rich list #43
+                                     ≈ R$ 5,071,228,845
+3HX6egtUnvcNk7UMbtHmUxMT2CJUNoucVU       19600.0030        nunca   0.2  ativa      rich list #44, 11 transações
+1PeizMg76Cf96nUQrYg8xuoZWLQozU5zGW       19414.4320        nunca  16.4  DORMENTE   dormente: 16.4 anos sem gastar, 19414.43 BTC (achada em 2026-12-04)
+                                     ≈ R$ 4,920,781,929
+34HpHYiyQwg69gFmCq2BGHjF1DZnZnBeBP       16306.6296        nunca   5.1  DORMENTE   rich list #50
+                                     ≈ R$ 4,133,078,335
+38rFtDdFpXc4y6XPbSnNd2UvveEt5Xms2E       16116.3168        nunca   1.0  ativa      rich list #52, 5 transações
+1GR9qNz7zgtaW5HwwVpEJWMnGWhsbsieCG       15745.5622   2018-01-22   8.9  DORMENTE   rich list #53
+                                     ≈ R$ 3,990,870,199
+3HCD9DUSmrjm4E4V4z8GpAY1P6Ao8MxLNE       15350.0451        nunca   0.0  ativa      rich list #56, 1 transação
+35Uf66xQuAyha4HwACSLEWrjfANiQGvQub       14482.9362   2026-11-25   0.0  ativa      rich list #58
+1CNtkWbb4grh8xtb8mhoZ6armNE9PHgzA8       14001.3812   2026-12-03   0.0  ativa      rich list #59
+1F34duy2eeMz5mSrvFepVzy7Y1rBsnAyWC       10770.5373        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 10770.54 BTC (achada em 2026-12-04)
+                                     ≈ R$ 2,729,900,388
+14FEEMRhaUwMbhf2rA1cFXmS1Zuk9nc9eq       10306.3472        nunca   0.5  ativa      rich list #76, 1 transação
+1Ki3WTEEqTLPNsN5cGTsMkL2sJ4m5mdCXT       10000.0255        nunca   9.1  DORMENTE   rich list #82, ~10.000 BTC
+                                     ≈ R$ 2,534,606,459
+12HnxiXEeKUVjQRbMVTytsGWnzHd5LdGCt       10000.0078   2022-11-02   4.1  ativa      rich list #85, ~10.000 BTC
+1CY7fykRLWXeSbKB885Kr4KjQxmDdvW923       10000.0005        nunca   6.9  DORMENTE   rich list #93, ~10.000 BTC
+                                     ≈ R$ 2,534,600,118
+1P9fAFAsSLRmMu2P7wZ5CXDPRfLSWTy9N8        9424.7855        nunca   9.1  DORMENTE   dormente: 9.1 anos sem gastar, 9424.79 BTC (achada em 2026-12-04)
+                                     ≈ R$ 2,388,806,131
+1HLvaTs3zR3oev9ya7Pzp3GB9Gqfg6XYJT        9260.0168        nunca  16.7  DORMENTE   dormente: 16.7 anos sem gastar, 9260.02 BTC (achada em 2026-12-04)
+                                     ≈ R$ 2,347,043,860
+167ZWTT8n6s4ya8cGjqNNQjDwDGY31vmHg        8999.0069        nunca  16.3  DORMENTE   dormente: 16.3 anos sem gastar, 8999.01 BTC (achada em 2026-12-04)
+                                     ≈ R$ 2,280,888,294
+18zuLTKQnLjp987LdxuYvjekYnNAvXif2b        8020.7021        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 8020.70 BTC (achada em 2026-12-04)
+                                     ≈ R$ 2,032,927,143
+3PWn1AGqo8HWH8mXSsxx1Ytk87zMAAziFU        8000.0295        nunca   7.8  DORMENTE   dormente: 7.8 anos sem gastar, 8000.03 BTC (achada em 2026-12-04)
+                                     ≈ R$ 2,027,687,487
+15Z5YJaaNSxeynvr6uW6jQZLwq3n1Hu6RX        7941.0673   2010-10-15  16.1  DORMENTE   dormente: 16.1 anos sem gastar, 7941.07 BTC (achada em 2026-12-04)
+                                     ≈ R$ 2,012,742,905
+13eEt6myAo1zAC7o7RK5sVxxCNCAgd6ApH        7000.1373        nunca   9.1  DORMENTE   dormente: 9.1 anos sem gastar, 7000.14 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,774,254,806
+1DzjE3ANaKLasY2n6e5ToJ4CQCXrvDvwsf        7000.0054        nunca  15.5  DORMENTE   dormente: 15.5 anos sem gastar, 7000.01 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,774,221,367
+1FJuzzQFVMbiMGw6JtcXefdD64amy7mSCF        6999.0039        nunca  16.1  DORMENTE   dormente: 16.1 anos sem gastar, 6999.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,773,967,527
+186XqVoL7TGxR3osoo4xn32wbYtb527raY        6976.7234        nunca   5.6  DORMENTE   dormente: 5.6 anos sem gastar, 6976.72 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,768,320,317
+1Ac2JdpQ5c9NeSajdGx6dofxeXkn4S35ft        6877.7210        nunca   9.4  DORMENTE   dormente: 9.3 anos sem gastar, 6877.72 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,743,227,173
+1AYLzYN7SGu5FQLBTADBzqKm4b6Udt6Bw6        6511.9617        nunca  15.6  DORMENTE   dormente: 15.6 anos sem gastar, 6511.96 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,650,521,812
+1NpZcfBnaJeoRT9ZqwZVRMw3SRs546VsuE        6507.2334   2020-12-03   6.0  DORMENTE   dormente: 6.0 anos sem gastar, 6507.23 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,649,323,369
+1JxmKkNK1b3p7r8DDPtnNmGeLZDcgPadJb        6315.9057        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 6315.91 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,600,829,468
+1LBBmkr9muf7RjjBbzQQvzNQpRRaVEnavs        6200.0018        nunca  13.0  DORMENTE   dormente: 13.0 anos sem gastar, 6200.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,571,452,454
+16rF2zwSJ9goQ9fZfYoti5LsUqqegb5RnA        6100.9935        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 6100.99 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,546,357,810
+1FY6RL8Ju9b6CGsHTK68yYEcnzUasufyCe        6000.0002        nunca   6.9  DORMENTE   dormente: 6.9 anos sem gastar, 6000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,520,760,039
+1BsdDaJtgFZrLfzEXvh6cD4VhtHHSHhMea        6000.0001        nunca   6.8  DORMENTE   dormente: 6.8 anos sem gastar, 6000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,520,760,035
+178E8tYZ5WJ6PpADdpmmZd67Se7uPhJCLX        6000.0001        nunca   6.8  DORMENTE   dormente: 6.8 anos sem gastar, 6000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,520,760,033
+1Lj2mCPJYbbC2X6oYwV6sXnE8CZ4heK5UD        6000.0001        nunca   6.8  DORMENTE   dormente: 6.8 anos sem gastar, 6000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,520,760,031
+1DR93bfKVCUJkDvPuxbUAEtzYRaJEnwjNt        5599.9996        nunca   9.2  DORMENTE   dormente: 9.2 anos sem gastar, 5600.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,419,375,902
+1CCqLR8YrUMPFgYZWwLW8FkezbFjfeXD8n        5595.3229        nunca   8.8  DORMENTE   dormente: 8.8 anos sem gastar, 5595.32 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,418,190,543
+1BeouDc6jtHpitvPz3gR3LQnBGb7dKRrtC        5075.0017   2014-11-08  12.1  DORMENTE   dormente: 12.1 anos sem gastar, 5075.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,286,309,918
+1ARWCREnmdKyHgNg2c9qih8UzRr4MMQEQS        5000.0199        nunca  15.6  DORMENTE   dormente: 15.5 anos sem gastar, 5000.02 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,267,305,035
+1DaCQDfStUgkPQXcf53Teeo6LPiKcVMBM9        5000.0022        nunca  12.6  DORMENTE   dormente: 12.6 anos sem gastar, 5000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,267,300,568
+19z6WynrjHeD5MMv6919BuQRwybuen1sRv        5000.0021        nunca  12.6  DORMENTE   dormente: 12.6 anos sem gastar, 5000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,267,300,541
+16Jka2DrvEGGJ6ks2kXRpxmQZLQmAFRoGk        5000.0020        nunca   7.5  DORMENTE   dormente: 7.5 anos sem gastar, 5000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,267,300,516
+1NQEV6T4avmPqUVTvgsKkeB6yc8qnSWfhR        5000.0016        nunca  12.6  DORMENTE   dormente: 12.6 anos sem gastar, 5000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,267,300,411
+1NJQZhzYac89fDhQCmb1khdjekKNVYLFMY        5000.0016        nunca  12.6  DORMENTE   dormente: 12.6 anos sem gastar, 5000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,267,300,409
+12ytiN9oWQTRGb6JjZiaoWMAvF9nPWdGX1        5000.0012        nunca   9.4  DORMENTE   dormente: 9.3 anos sem gastar, 5000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,267,300,305
+1Btud1pqADgGzgBCZzxzc2b1o1ytk1HYWC        4900.0080        nunca   9.5  DORMENTE   dormente: 9.5 anos sem gastar, 4900.01 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,241,956,021
+1BXZng4dcXDnYNRXRgHqWjzT5RwxHHBSHo        4900.0002        nunca   9.5  DORMENTE   dormente: 9.5 anos sem gastar, 4900.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,241,954,046
+1BvNwfxEQwZNRmYQ3eno6e976XyxhCsRXj        4881.1418        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 4881.14 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,237,174,207
+1Miy5sJZSamDZN6xcJJidp9zYxhSrpDeJm        4792.0023        nunca  13.0  DORMENTE   dormente: 13.0 anos sem gastar, 4792.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,214,580,899
+1Kq6hXXiSpdp9bg9hDDyqm8ZfvgZmzchjn        4699.3970        nunca   9.1  DORMENTE   dormente: 9.1 anos sem gastar, 4699.40 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,191,109,160
+3Pv6S8ZEcQLmXigA694aUZhVmnLUjNzxcc        4600.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 4600.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,165,916,033
+16aEn4p6hK4FMpLtJGpoQZMZ946sDg1Z6n        4503.2595        nunca  10.7  DORMENTE   dormente: 10.7 anos sem gastar, 4503.26 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,141,396,155
+1MLiPwYjNACQHREFKwGtkPpWgd8PqpbuQ4        4486.8591        nunca   9.5  DORMENTE   dormente: 9.5 anos sem gastar, 4486.86 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,137,239,302
+18Hp8j2JMvwtPs1eqNaYEEVvuFpjQJRFVY        4333.0025        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 4333.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,098,242,813
+16eb495TbiCRbRbZv4WBdaUvNGxUYJ4jed        4322.3320        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 4322.33 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,095,538,272
+1JCrPqogEKEpM9fuFQV7LpF9e8cgf3YZ8m        4250.9974   2018-02-13   8.8  DORMENTE   dormente: 8.8 anos sem gastar, 4251.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,077,457,794
+1GX7i8jG8DD1mG85BNnz7xybVhSmw84Uii        4108.8018        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 4108.80 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,041,416,911
+1N5NqDWiLVqtU8mEzCNEeEbQVHwuGGChJs        4049.0038        nunca  13.0  DORMENTE   dormente: 13.0 anos sem gastar, 4049.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,026,260,514
+1VeMPNgEtQGurwjW2WsYXQaw4boAX5k6S         4000.1013        nunca  12.0  DORMENTE   dormente: 12.0 anos sem gastar, 4000.10 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,013,865,681
+1ALXLVNj7yKRU2Yki3K3yQGB5TBPof7jyo        4000.0021        nunca  16.4  DORMENTE   dormente: 16.4 anos sem gastar, 4000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,013,840,533
+1LwBdypLh3WPawK1WUqGZXgs4V8neHHqb7        4000.0019        nunca  15.6  DORMENTE   dormente: 15.5 anos sem gastar, 4000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,013,840,473
+1DWB2HajYBcDBuB2iSGzRVaCpcQKEPvCsj        3996.8136        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 3996.81 BTC (achada em 2026-12-04)
+                                     ≈ R$ 1,013,032,382
+1812yXzGSekCMvWE477MK9q7PDYcdSNBNT        3900.9142        nunca   6.5  DORMENTE   dormente: 6.5 anos sem gastar, 3900.91 BTC (achada em 2026-12-04)
+                                     ≈ R$ 988,725,710
+16J5dHdRbgoZ9VmLkEGJnk2eLXpQefYJTe        3733.6391        nunca   5.5  DORMENTE   dormente: 5.5 anos sem gastar, 3733.64 BTC (achada em 2026-12-04)
+                                     ≈ R$ 946,328,176
+1GMFSWQQQhCQyRNQcac9tDKcvqYCuripVs        3674.2093        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 3674.21 BTC (achada em 2026-12-04)
+                                     ≈ R$ 931,265,080
+14mPMrRm6TdjqHZhd7aBUbuWt5MYWReukR        3600.0034        nunca  13.7  DORMENTE   dormente: 13.7 anos sem gastar, 3600.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 912,456,852
+385VzfGx8gi89AccnhMynEx7cWWVLREXW6        3410.9999        nunca   6.7  DORMENTE   dormente: 6.7 anos sem gastar, 3411.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 864,552,046
+1FvUkW8thcqG6HP7gAvAjcR52fR7CYodBx        3350.0017   2011-04-24  15.6  DORMENTE   dormente: 15.6 anos sem gastar, 3350.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 849,091,430
+1Gn1GzVa88T1X3fdhejyq6jrZs43T24xW6        3248.8017        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 3248.80 BTC (achada em 2026-12-04)
+                                     ≈ R$ 823,441,271
+16oKJMcUZkDbq2tXDr9Fm2HwgBAkJPquyU        3214.5250        nunca  15.4  DORMENTE   dormente: 15.4 anos sem gastar, 3214.52 BTC (achada em 2026-12-04)
+                                     ≈ R$ 814,753,500
+193zge613zys7eSkQYQVd9xubovLN8Sr6j        3144.6554        nunca  12.2  DORMENTE   dormente: 12.2 anos sem gastar, 3144.66 BTC (achada em 2026-12-04)
+                                     ≈ R$ 797,044,349
+1L9ipUywwErf9EaKCgLqrkoSM5ab3wrjvh        3140.5677        nunca  10.8  DORMENTE   dormente: 10.8 anos sem gastar, 3140.57 BTC (achada em 2026-12-04)
+                                     ≈ R$ 796,008,296
+1EgH7EUfgjr8gAK9t1BeHLDC1ijrVvdec3        3081.5855   2014-07-22  12.4  DORMENTE   dormente: 12.4 anos sem gastar, 3081.59 BTC (achada em 2026-12-04)
+                                     ≈ R$ 781,058,669
+18jGeboNHt1YpsDFcCeYPKm8qnAe9942BG        3068.6602        nunca   9.6  DORMENTE   dormente: 9.5 anos sem gastar, 3068.66 BTC (achada em 2026-12-04)
+                                     ≈ R$ 777,782,605
+19HhmfxGsznL8K7wXjZiFnhqddQucgfZzB        3000.0037        nunca  16.0  DORMENTE   dormente: 16.0 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,931
+15DtovKcGFiAJmyVfbjvCXHyjtyoZhyyj4        3000.0017        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,425
+1ArZGb5V24gAgN51FeQknobi6kNyGx739r        3000.0017        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,425
+1JjMoB212ctAiuDvURyWhs813yY4c75cap        3000.0016        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,401
+1FDVbVJYKkWPFcJEzCxi99vpKTYxEY3zdj        3000.0016        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,399
+18QUDxjDZAqAJorr4jkSEWHUDGLBF9uRCc        3000.0005        nunca   7.3  DORMENTE   dormente: 7.2 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,134
+1GUNPhjykrBdET5sauhahRoN6Xb9pACs5j        3000.0001        nunca   8.1  DORMENTE   dormente: 8.1 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,033
+1MBPNZb1Rakm8hYaP9VGqUU6gyJQUod61y        3000.0001        nunca   7.9  DORMENTE   dormente: 7.9 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,033
+3J7Hkgtoqgpurrf4VjLyVovCjTRLxkfEYX        3000.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,029
+14kHu26yWkVD8qAnBfcFXHXxgquNoSpKum        3000.0001        nunca   7.3  DORMENTE   dormente: 7.2 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,029
+1DVTB9YKi4KNjyEbAHPp17T8R1Pp17nSmA        3000.0001        nunca   6.8  DORMENTE   dormente: 6.8 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,028
+1DnHx95d2t5URq2SYvVk6kxGryvTEbTnTs        3000.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,026
+15Exz1BAVan4Eweagy1rcPJnfyc6KJ4GvL        3000.0001        nunca   7.3  DORMENTE   dormente: 7.2 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,026
+1M6E6vPaYsuCb34mDNS2aepu2aJyL6xBG4        3000.0001        nunca   6.8  DORMENTE   dormente: 6.8 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,025
+1FfgXrQUjX5nQ4zsiLBWjvFwW61jQHCqn         3000.0001        nunca   7.3  DORMENTE   dormente: 7.2 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,024
+13jTtHxBPFwZkaCdm6BwJMMJkqvTpBZccw        3000.0001        nunca   7.3  DORMENTE   dormente: 7.2 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,024
+1CE8chGD6Nu8qjcDF2uR1wMKyoWb8Kyxwz        3000.0001        nunca   6.8  DORMENTE   dormente: 6.8 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,380,024
+1AGAvShyB22eUxz1DKfBBgGENDSZP8dcq9        2999.9993        nunca   9.3  DORMENTE   dormente: 9.3 anos sem gastar, 3000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,379,820
+1KpwMa1w9DTUCB5asCgUdLRA22hto1Qgqv        2998.9002   2017-04-10   9.7  DORMENTE   dormente: 9.7 anos sem gastar, 2998.90 BTC (achada em 2026-12-04)
+                                     ≈ R$ 760,101,234
+1LQaq7LLoyjdfH3vczuusa17WsRokhsRvG        2966.0015        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 2966.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 751,762,750
+1HoDPH3wCSCiyGmSXX7xiadW2DayqaNaCo        2964.9959   2019-06-30   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 2965.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 751,507,863
+15HiQkbvQMoAzXyKdQbuCKTGDxTswYBUf5        2938.7846   2017-05-08   9.6  DORMENTE   dormente: 9.6 anos sem gastar, 2938.78 BTC (achada em 2026-12-04)
+                                     ≈ R$ 744,864,353
+1AenFm1zSRkhtPHwZmP2UuRQbWpakD8cVZ        2917.9971   2017-04-22   9.6  DORMENTE   dormente: 9.6 anos sem gastar, 2918.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 739,595,549
+13KYdPnzGh5H8exFY3FhUo9Rvvs6kKAcL8        2799.8880        nunca  10.8  DORMENTE   dormente: 10.8 anos sem gastar, 2799.89 BTC (achada em 2026-12-04)
+                                     ≈ R$ 709,659,618
+1EUJKGm3FB65rr5W9anAEoWA3m71WpDayZ        2744.7619        nunca   9.6  DORMENTE   dormente: 9.6 anos sem gastar, 2744.76 BTC (achada em 2026-12-04)
+                                     ≈ R$ 695,687,347
+38gTej4KSrED7Ds9wTHJegErQSmSbF1Qfx        2668.7105        nunca   7.8  DORMENTE   dormente: 7.8 anos sem gastar, 2668.71 BTC (achada em 2026-12-04)
+                                     ≈ R$ 676,411,362
+18cKGtwdQHmnDXD6w6AhBhHsmxnK8gsVHf        2644.9980        nunca   9.1  DORMENTE   dormente: 9.1 anos sem gastar, 2645.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 670,401,194
+19DdkMxutkLGY67REFPLu51imfxG9CUJLD        2615.9423        nunca  16.2  DORMENTE   dormente: 16.2 anos sem gastar, 2615.94 BTC (achada em 2026-12-04)
+                                     ≈ R$ 663,036,725
+1BrSzBwx2RLuppgGziqgF7oMuneHQVhsNc        2600.0018        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 2600.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 658,996,445
+17j45BXWrjSDttuurcSQubYLdLescJ7eJH        2584.7128        nunca  13.2  DORMENTE   dormente: 13.2 anos sem gastar, 2584.71 BTC (achada em 2026-12-04)
+                                     ≈ R$ 655,121,306
+1AjbEPKeyW4MCUpwb37Y1HR9uDQso67mQx        2510.0001        nunca   9.6  DORMENTE   dormente: 9.5 anos sem gastar, 2510.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 636,184,636
+1P6brDbYKsQGqRduaTMa1v8hBqJYjig4Qc        2509.9733        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 2509.97 BTC (achada em 2026-12-04)
+                                     ≈ R$ 636,177,829
+1NT1jtYLNwFXLztD4U4B9sLizdYatirhWW        2500.0027        nunca  14.7  DORMENTE   dormente: 14.7 anos sem gastar, 2500.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 633,650,688
+12owkvCcMPw5u1M692GbBFmpaMdX3kqXQM        2500.0015        nunca  15.0  DORMENTE   dormente: 15.0 anos sem gastar, 2500.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 633,650,368
+3MxgiVwHZ1bS17bXAioDWpRLcdGk9b4ERK        2478.7562        nunca   5.8  DORMENTE   dormente: 5.8 anos sem gastar, 2478.76 BTC (achada em 2026-12-05)
+                                     ≈ R$ 628,265,548
+1FCzugcjMcBaXyBoMDoJkNHp4SRjHphuYR        2410.8079   2020-06-06   6.5  DORMENTE   dormente: 6.5 anos sem gastar, 2410.81 BTC (achada em 2026-12-05)
+                                     ≈ R$ 611,043,378
+1Kj6epyY2MdzZUCHE572jeV9n7DDRReaZJ        2407.0951   2014-01-16  12.9  DORMENTE   dormente: 12.9 anos sem gastar, 2407.10 BTC (achada em 2026-12-05)
+                                     ≈ R$ 610,102,324
+1Q6VMUacupsVvGgSW8puCdSb65jMVpSunQ        2369.4268        nunca   9.7  DORMENTE   dormente: 9.7 anos sem gastar, 2369.43 BTC (achada em 2026-12-05)
+                                     ≈ R$ 600,554,908
+1w7TJ4AJUpnRVAFdAKfngXVEyDHRbj6Nb         2363.0389        nunca   9.3  DORMENTE   dormente: 9.3 anos sem gastar, 2363.04 BTC (achada em 2026-12-05)
+                                     ≈ R$ 598,935,835
+152p1VPp2UYceP9BLtJRLoMgoErQRCryTt        2350.0017        nunca  12.1  DORMENTE   dormente: 12.1 anos sem gastar, 2350.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 595,631,431
+12rcZgCg8YombhKbb49xFM7AARcGFSE9f1        2300.0000        nunca   5.4  DORMENTE   dormente: 5.4 anos sem gastar, 2300.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 582,958,006
+1Dp1yVTFmgb6oL5WoNVsLsZso4ATMzxD1M        2287.7858   2012-08-19  14.3  DORMENTE   dormente: 14.3 anos sem gastar, 2287.79 BTC (achada em 2026-12-05)
+                                     ≈ R$ 579,862,187
+12LGtnusgHL3FWN26SRc9WpAGrWxNptrCK        2267.6213        nunca   7.5  DORMENTE   dormente: 7.5 anos sem gastar, 2267.62 BTC (achada em 2026-12-05)
+                                     ≈ R$ 574,751,283
+1GbkwjPrrxdXB8ddewK3KhhCXgj8uZ2Y5K        2254.8774        nunca   9.2  DORMENTE   dormente: 9.2 anos sem gastar, 2254.88 BTC (achada em 2026-12-05)
+                                     ≈ R$ 571,521,225
+1HjdiADVHew97yM8z4Vqs4iPwMyQHkkuhj        2200.0014        nunca  16.8  DORMENTE   dormente: 16.8 anos sem gastar, 2200.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 557,612,368
+1G2ozMay5PggBFMvXtFDFiXk63u2XAMsqM        2200.0003        nunca   8.8  DORMENTE   dormente: 8.8 anos sem gastar, 2200.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 557,612,085
+35ysWwjZRokHuHbDWVZnd1HA9hs6YQtHLS        2200.0001        nunca   8.0  DORMENTE   dormente: 8.0 anos sem gastar, 2200.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 557,612,032
+1LoSbcBntvcFtVAERaYTDhPB62EGkchMRQ        2199.9992        nunca   8.9  DORMENTE   dormente: 8.9 anos sem gastar, 2200.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 557,611,790
+1JaPNwMXt2AuVkWmkUHbsw78MbGorTfmm2        2194.5112   2012-07-23  14.4  DORMENTE   dormente: 14.4 anos sem gastar, 2194.51 BTC (achada em 2026-12-05)
+                                     ≈ R$ 556,220,809
+128up8PyNmUFQFXLbjx6TAYpeX2pTQGzRw        2189.5333        nunca   5.8  DORMENTE   dormente: 5.8 anos sem gastar, 2189.53 BTC (achada em 2026-12-05)
+                                     ≈ R$ 554,959,117
+1VLZtmKa95BFrXHeyHEETAivJ22pTEhrT         2100.0118        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 2100.01 BTC (achada em 2026-12-05)
+                                     ≈ R$ 532,268,980
+13DyBwhpDw6152q1drbK2US5S3CdY1mRnU        2100.0012        nunca  16.4  DORMENTE   dormente: 16.4 anos sem gastar, 2100.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 532,266,296
+16Q5zhKCMbpEkR43K6tgzdkh1mTUfi7SMy        2100.0012        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 2100.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 532,266,293
+13ACvVSUKeQ57zBtENsJtHManPTJ5sZuRw        2100.0012        nunca  14.8  DORMENTE   dormente: 14.8 anos sem gastar, 2100.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 532,266,292
+1MEKbMf7hPw2scP468unqAXjedZWMM4La4        2096.7014        nunca  13.6  DORMENTE   dormente: 13.6 anos sem gastar, 2096.70 BTC (achada em 2026-12-05)
+                                     ≈ R$ 531,429,935
+1MUsbRLywcuL9was1ahKd92nWqbwh7o4M2        2084.5010        nunca   7.2  DORMENTE   dormente: 7.2 anos sem gastar, 2084.50 BTC (achada em 2026-12-05)
+                                     ≈ R$ 528,337,628
+142fFLWkLgteEB48wC6tcChK5dXkptbjn6        2068.1582   2016-05-19  10.5  DORMENTE   dormente: 10.5 anos sem gastar, 2068.16 BTC (achada em 2026-12-05)
+                                     ≈ R$ 524,195,370
+1CkdZXJtpbxxX4QAzbRhiFNU3PkcsUsFzw        2066.2012        nunca  15.7  DORMENTE   dormente: 15.7 anos sem gastar, 2066.20 BTC (achada em 2026-12-05)
+                                     ≈ R$ 523,699,349
+1CU33fX35WYJDNxXM5jqawQtVGr32QEGrV        2050.1112        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 2050.11 BTC (achada em 2026-12-05)
+                                     ≈ R$ 519,621,182
+1BMB272EM8F9RXaFszJ7nxxN8VNjoa3mYu        2011.7922        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 2011.79 BTC (achada em 2026-12-05)
+                                     ≈ R$ 509,908,855
+1MTq53R9mvrJomvHoq8i4uyLv26mWHhNPc        2001.3263        nunca   9.0  DORMENTE   dormente: 9.0 anos sem gastar, 2001.33 BTC (achada em 2026-12-05)
+                                     ≈ R$ 507,256,154
+13dSnmhFeX3qqbsi4thXXad4ggTh6VCESG        2000.0054        nunca  13.9  DORMENTE   dormente: 13.9 anos sem gastar, 2000.01 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,921,372
+16w8WZ8Ub1Whk6SP4cw4op5cgyRVsb77T8        2000.0022        nunca  13.4  DORMENTE   dormente: 13.4 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,569
+16y2tVCgnwGM6c3kPPuQDJrSadQqcddUm6        2000.0022        nunca  13.9  DORMENTE   dormente: 13.9 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,560
+18KHS8ndbKJ1iEtTxv44Ree3Fs7oCURg83        2000.0022        nunca  13.0  DORMENTE   dormente: 13.0 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,555
+1MVnvVoAmkhPiRg5FXew8gWNRWVTLmUKXL        2000.0022   2021-01-06   5.9  DORMENTE   dormente: 5.9 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,550
+1KF8CrJXpAf8EB63a91EHaH1TobnDsRgaK        2000.0015        nunca  13.9  DORMENTE   dormente: 13.9 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,390
+1NTva3cWy3Xiueh5GPWCa9cz8SePrv6cmT        2000.0013        nunca  13.1  DORMENTE   dormente: 13.1 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,317
+13RwLs69Y7xPrTM5E2aa9RxiDSyeX6jEyw        2000.0012        nunca  13.9  DORMENTE   dormente: 13.9 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,293
+1KxQJau7BkuwHZh7Ugo2yoqKN9WeS51S5C        2000.0007        nunca  13.7  DORMENTE   dormente: 13.7 anos sem gastar, 2000.00 BTC (achada em 2026-12-05)
+                                     ≈ R$ 506,920,167
+3KUoG9NjZP6AuxkAXAp5Y6JpdQzF6QGnD5        2000.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 2000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 506,920,037
+1CqMbvPpLS8mWerAHiJSS9yasZaQ9bEsZf        2000.0001        nunca   8.6  DORMENTE   dormente: 8.6 anos sem gastar, 2000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 506,920,035
+37ZP1W5fMeHWNFSmqTLV3Zin91tYPzbpbf        2000.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 2000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 506,920,031
+324ezXhZPcFR9WCPpZ52FM6UWKpD8YxJNY        2000.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 2000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 506,920,030
+3FXLxsjdt1BicD6Pzm5JcYji6Lvdv5VLbQ        2000.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 2000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 506,920,028
+37qpUn6vNhezAiNN5193jJu1Kiv2ZBT6qj        2000.0001        nunca   7.4  DORMENTE   dormente: 7.4 anos sem gastar, 2000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 506,920,026
+16maYEFESxYegRrDrm8AzmhYtGdHwHnvnx        1999.9994        nunca   9.4  DORMENTE   dormente: 9.4 anos sem gastar, 2000.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 506,919,860
+12KkxkrPeSR9H1SnbKT2UPepLgarz3tGHp        1985.6836        nunca   8.9  DORMENTE   dormente: 8.9 anos sem gastar, 1985.68 BTC (achada em 2026-12-04)
+                                     ≈ R$ 503,291,378
+1ER3nEZFqXUkKw6AucHnmPxXnQQ8F6SJEG        1969.0015        nunca  14.1  DORMENTE   dormente: 14.1 anos sem gastar, 1969.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 499,063,120
+14CQ2jCrpsd1eSdC4zWsJZH9LvDr6GrCyo        1957.5513        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 1957.55 BTC (achada em 2026-12-04)
+                                     ≈ R$ 496,160,958
+19rvEojniQQYqf4vGsvhPfiLMeYrag4gEe        1925.4245   2017-06-15   9.5  DORMENTE   dormente: 9.5 anos sem gastar, 1925.42 BTC (achada em 2026-12-04)
+                                     ≈ R$ 488,018,099
+1C4H9GDALbjDVnbfTt4a9ML1XbwzLS1rUC        1908.0022        nunca  13.0  DORMENTE   dormente: 13.0 anos sem gastar, 1908.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 483,602,250
+15HDbh92juxL9NRW4sm8wo3hmDoc32vWNM        1861.0981        nunca   7.8  DORMENTE   dormente: 7.8 anos sem gastar, 1861.10 BTC (achada em 2026-12-04)
+                                     ≈ R$ 471,713,932
+1ECeVF6wfbiihCRrrpRnkbwrWsZfYmixMG        1838.7515   2020-09-12   6.2  DORMENTE   dormente: 6.2 anos sem gastar, 1838.75 BTC (achada em 2026-12-04)
+                                     ≈ R$ 466,049,964
+1FdPpELnjHfwSM4Nvi7LdYS4S4GVGsLUQY        1804.0013   2012-11-22  14.0  DORMENTE   dormente: 14.0 anos sem gastar, 1804.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 457,242,159
+1ctwnbd2GpxzNFZWyipXhPMWHM5pUB4Er         1802.9194   2019-11-07   7.1  DORMENTE   dormente: 7.1 anos sem gastar, 1802.92 BTC (achada em 2026-12-04)
+                                     ≈ R$ 456,967,957
+13HVZCHH6ndYPGYLtwdk7bH5Bv2wGzv2wK        1800.8326        nunca   9.3  DORMENTE   dormente: 9.3 anos sem gastar, 1800.83 BTC (achada em 2026-12-04)
+                                     ≈ R$ 456,439,023
+15vwE15F9Umu3aigWfFx7XKHQqVS6TyoZo        1799.9999        nunca   9.5  DORMENTE   dormente: 9.5 anos sem gastar, 1800.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 456,227,984
+1Ek9Jj3Z3Bnipe3DnMq2otXG5iNjze66VR        1799.2412        nunca  16.2  DORMENTE   dormente: 16.2 anos sem gastar, 1799.24 BTC (achada em 2026-12-04)
+                                     ≈ R$ 456,035,677
+36USu4FE9kUEreVWHBtXotudq3VWrbF5uM        1780.0396   2020-02-19   6.8  DORMENTE   dormente: 6.8 anos sem gastar, 1780.04 BTC (achada em 2026-12-04)
+                                     ≈ R$ 451,168,839
+1Go1p98x7EpKmEFiYnr4qjX6PJyxdfweJV        1768.9998        nunca   9.8  DORMENTE   dormente: 9.8 anos sem gastar, 1769.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 448,370,678
+1DtFKiPdYD2U6XDZGtWK7q8JYVrDKBHBqE        1766.0012        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 1766.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 447,610,655
+13FKHnREotr4jrjiSJwPUpecogVT7Rj7bu        1750.0012   2012-07-23  14.4  DORMENTE   dormente: 14.4 anos sem gastar, 1750.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 443,555,298
+15e8jdh1wKf3toj7yQWwuGNdMYyb6DTWE9        1723.9267        nunca   9.4  DORMENTE   dormente: 9.4 anos sem gastar, 1723.93 BTC (achada em 2026-12-04)
+                                     ≈ R$ 436,946,474
+12Eqq2YuTU5q5F7L1khsqMYzFfeU4xmjD2        1699.9995        nunca   9.2  DORMENTE   dormente: 9.2 anos sem gastar, 1700.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 430,881,878
+1BVMFfPXJy2TY1x6wm8gow3N5Amw4Etm5h        1698.2454   2010-11-08  16.1  DORMENTE   dormente: 16.1 anos sem gastar, 1698.25 BTC (achada em 2026-12-04)
+                                     ≈ R$ 430,437,279
+3BjNP5gL661VmHxyw7JKUok1yGtdFenxy2        1665.6212        nunca   7.9  DORMENTE   dormente: 7.9 anos sem gastar, 1665.62 BTC (achada em 2026-12-04)
+                                     ≈ R$ 422,168,338
+159yDxnqLTjvUyoxxxJ5ZQ9LPXtGhGvbH5        1665.0000        nunca   7.2  DORMENTE   dormente: 7.2 anos sem gastar, 1665.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 422,010,899
+1HDNfSr5ExyGfe77GX681PPZtN2deoewfd        1662.4179   2017-09-08   9.2  DORMENTE   dormente: 9.2 anos sem gastar, 1662.42 BTC (achada em 2026-12-04)
+                                     ≈ R$ 421,356,449
+162W4Sv2kJzLuzuQ52nF2oXTyfWYMH4Pxw        1639.6208        nunca   9.3  DORMENTE   dormente: 9.3 anos sem gastar, 1639.62 BTC (achada em 2026-12-04)
+                                     ≈ R$ 415,578,276
+113324vM6NBar2q72w6iDCdQvPnPQw8Tvw        1600.0014        nunca  15.5  DORMENTE   dormente: 15.5 anos sem gastar, 1600.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 405,536,347
+1MmcSBpzNYeGgSfVNxXEoBdpmsCxyMUuWW        1600.0012        nunca  15.5  DORMENTE   dormente: 15.5 anos sem gastar, 1600.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 405,536,293
+3EPqytXCCcapxe8dy6yufzLm1LXX8xmaLM        1594.3029        nunca   8.1  DORMENTE   dormente: 8.1 anos sem gastar, 1594.30 BTC (achada em 2026-12-04)
+                                     ≈ R$ 404,092,024
+1JNamaC2PE4woAk1vaoW46e5pxgdQkaKnc        1592.0012        nunca  15.3  DORMENTE   dormente: 15.3 anos sem gastar, 1592.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 403,508,613
+113fiz1m5ofgDnPueDXRXqyDMa8J3EirWZ        1586.2492        nunca   9.6  DORMENTE   dormente: 9.6 anos sem gastar, 1586.25 BTC (achada em 2026-12-04)
+                                     ≈ R$ 402,050,712
+1JqJHk69j15VAHdxUDD4hFPW8acZKoFGdS        1558.3083        nunca   9.3  DORMENTE   dormente: 9.3 anos sem gastar, 1558.31 BTC (achada em 2026-12-04)
+                                     ≈ R$ 394,968,813
+1QEqQWSzrZfWsJ5Kxgh6BYnGJRjkYwMRmp        1545.0501        nunca  10.0  DORMENTE   dormente: 10.0 anos sem gastar, 1545.05 BTC (achada em 2026-12-04)
+                                     ≈ R$ 391,608,407
+1JKkR1fSQKY6qUGHdNrD9wzTavButq7AWp        1526.1076   2026-12-04   0.0  ativa      dormente: 14.7 anos sem gastar, 1526.11 BTC (achada em 2026-12-04)
+1J3St3rp3hVsuLGhegbLWicyPL3NRD3YJ7        1523.1524        nunca  15.4  DORMENTE   dormente: 15.4 anos sem gastar, 1523.15 BTC (achada em 2026-12-04)
+                                     ≈ R$ 386,058,205
+1khexYoq6fvMdKAww7dpdZb4WBPKBq2hb         1518.0012        nunca  13.2  DORMENTE   dormente: 13.2 anos sem gastar, 1518.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 384,752,573
+1F4N1oMNXJJRF33qcYkk58tZbEhGNH8NXN        1501.1849        nunca   9.0  DORMENTE   dormente: 8.9 anos sem gastar, 1501.18 BTC (achada em 2026-12-04)
+                                     ≈ R$ 380,490,330
+1PzfwiEeLJzXHjCJXNRwDaKiDoj9sGE1sp        1500.0282        nunca   9.3  DORMENTE   dormente: 9.3 anos sem gastar, 1500.03 BTC (achada em 2026-12-04)
+                                     ≈ R$ 380,197,154
+13oRbW4P5kYaSX4UXAyd5VsSYr8x5hX2Pv        1500.0017        nunca  15.6  DORMENTE   dormente: 15.6 anos sem gastar, 1500.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 380,190,419
+174NVbudzKV1jZnZvRzKvauZxnq25NfG4v        1500.0013   2012-07-20  14.4  DORMENTE   dormente: 14.4 anos sem gastar, 1500.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 380,190,325
+13byMcDPivr2fSnG1ZetpRC2gY7NiNTwJA        1500.0001        nunca   8.8  DORMENTE   dormente: 8.8 anos sem gastar, 1500.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 380,190,034
+1Qj994hD27DRq2g3tL2feV3XXkffUXsMS         1500.0001        nunca   8.8  DORMENTE   dormente: 8.8 anos sem gastar, 1500.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 380,190,033
+3PMxMoaaQKPNtDbbpvBRazPgHMTNkmSL65        1500.0000        nunca   5.9  DORMENTE   dormente: 5.9 anos sem gastar, 1500.00 BTC (achada em 2026-12-04)
+                                     ≈ R$ 380,190,012
+1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa          57.7305            ?     -  indeterm.  Endereço do bloco gênese (Satoshi)
+
+(ÚLT. GASTO 'nunca' = nunca gastou; ANOS conta desde a 1ª transação nesse caso)
 
