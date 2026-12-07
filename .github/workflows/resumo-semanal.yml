@@ -45,4 +45,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f resumo.json ]; then git add resumo.json; fi
+          if [ -d docs ]; then git add docs; fi
           git diff --staged --quiet || (git commit -m "atualiza resumo" && git push)
