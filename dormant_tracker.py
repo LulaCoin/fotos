@@ -13,13 +13,14 @@ Uso:
   python dormant_tracker.py discover --file candidatos.txt   # busca a partir de uma lista sua
   python dormant_tracker.py simulate            # manda um alerta de teste (marcado como SIMULAÇÃO)
   python dormant_tracker.py simulate --canal    # idem, e também posta no canal público
-  python dormant_tracker.py resumo [--canal]    # resumo semanal (no canal só com --canal)
+  python dormant_tracker.py resumo [--canal]    # resumo semanal + atualiza a página docs/index.html
 
 As carteiras vigiadas vêm de watchlist.txt (sua lista) e dormentes.txt (achadas pelo discover).
 Alertas no Telegram (opcional): defina TELEGRAM_TOKEN e TELEGRAM_CHAT_ID no ambiente.
 Canal público (opcional): escreva o @nome do canal em canal.txt (o bot precisa ser administrador).
 """
 import argparse
+import html
 import json
 import os
 import re
@@ -40,6 +41,7 @@ DORMENTES = HERE / "dormentes.txt"
 STATE = HERE / "state.json"
 CANAL_FILE = HERE / "canal.txt"
 RESUMO_FILE = HERE / "resumo.json"
+PAGINA = HERE / "docs" / "index.html"
 ADDR_RE = re.compile(r"/address/((?:[13][a-km-zA-HJ-NP-Z1-9]{25,34})|(?:bc1[a-z0-9]{20,87}))/")
 
 
@@ -113,14 +115,15 @@ def fetch_activity(addr, max_pages=12):
     e idle_since: data do último gasto, ou da 1ª transação se nunca gastou, ou None se indeterminado.
     """
     url = f"{API}/address/{addr}/txs"
-    last_spend, oldest, exhausted = None, None, False
+    last_spend, oldest, exhausted, spend_tx = None, None, False, None
     for _ in range(max_pages):
         txs = get_json(url)
         confirmed = [t for t in txs if t["status"].get("confirmed")]
         for t in txs:
             if _spends(t, addr):
                 ts = t["status"]["block_time"] if t["status"].get("confirmed") else int(time.time())
-                last_spend = max(last_spend or 0, ts)
+                if last_spend is None or ts > last_spend:
+                    last_spend, spend_tx = ts, t
         if last_spend:
             break  # as transações vêm da mais nova para a mais antiga
         if confirmed:
@@ -132,7 +135,7 @@ def fetch_activity(addr, max_pages=12):
         time.sleep(0.4)
     first_seen = oldest if exhausted else None
     idle_since = last_spend or first_seen
-    return {"last_spend": last_spend, "first_seen": first_seen, "idle_since": idle_since}
+    return {"last_spend": last_spend, "first_seen": first_seen, "idle_since": idle_since, "tx": spend_tx}
 
 
 def analyze(addr):
@@ -167,18 +170,43 @@ def fmt_num(x, casas=0):
     return t.replace(",", "§").replace(".", ",").replace("§", ".")
 
 
-def mensagem_alerta(addr, label, idle, moved, restante, price, prefixo=""):
-    linhas = [f"{prefixo}🚨 Carteira dormente de Bitcoin se mexeu!", ""]
+def destinos(tx, addr, n=3):
+    """Principais endereços que receberam o dinheiro da transação (sem contar a própria carteira)."""
+    outs = {}
+    for o in tx.get("vout", []):
+        dest = o.get("scriptpubkey_address")
+        if dest and dest != addr:
+            outs[dest] = outs.get(dest, 0) + o.get("value", 0)
+    ordenados = sorted(outs.items(), key=lambda x: x[1], reverse=True)
+    return [(d, v / SAT) for d, v in ordenados[:n]], max(len(ordenados) - n, 0)
+
+
+def mensagem_alerta(addr, label, idle, moved, restante, price, prefixo="", tx=None):
+    curto = lambda a: f"{a[:6]}…{a[-4:]}"
+    if idle >= 10:
+        titulo = f"🚨🚨 Carteira de mais de {int(idle)} anos acordou!"
+    else:
+        titulo = "🚨 Carteira dormente de Bitcoin se mexeu!"
+    linhas = [f"{prefixo}{titulo}", ""]
     if label and not label.startswith("dormente:"):
         linhas.append(f"Carteira: {label}")
-    linhas.append(f"Endereço: {addr[:6]}…{addr[-4:]}")
+    linhas.append(f"Endereço: {curto(addr)}")
     linhas.append(f"Parada há {fmt_num(idle, 1)} anos sem gastar")
     saiu = f"Saiu agora: {fmt_num(moved, 4)} BTC"
     if price:
         saiu += f" (≈ R$ {fmt_num(moved * price)})"
     linhas.append(saiu)
     linhas.append(f"Saldo restante: {fmt_num(restante, 4)} BTC")
-    linhas += ["", f"🔎 https://blockstream.info/address/{addr}"]
+    if tx:
+        top, outros = destinos(tx, addr)
+        if top:
+            linhas += ["", "Para onde foi:"]
+            for dest, valor in top:
+                linhas.append(f"• {curto(dest)}: {fmt_num(valor, 4)} BTC")
+            if outros:
+                linhas.append(f"• e mais {outros} endereço(s)")
+    link = f"https://blockstream.info/tx/{tx['txid']}" if tx and tx.get("txid") else f"https://blockstream.info/address/{addr}"
+    linhas += ["", f"🔎 {link}"]
     return "\n".join(linhas)
 
 
@@ -279,7 +307,7 @@ def check_once(args, state, items=None):
                     price = btc_price_brl()
                     moved = (info["spent"] - prev["spent"]) / SAT
                     notify(
-                        mensagem_alerta(addr, label, idle, moved, info["balance"], price, prefixo),
+                        mensagem_alerta(addr, label, idle, moved, info["balance"], price, prefixo, act.get("tx")),
                         canal=(not prefixo) or getattr(args, "canal", False),
                     )
             state[addr] = {"spent": info["spent"], "idle_since": act["idle_since"]}
@@ -354,6 +382,106 @@ def mensagem_resumo(dorm, price, years, acordaram=None):
     return "\n".join(linhas)
 
 
+PAGINA_MODELO = """<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carteiras dormentes de Bitcoin: lista atualizada toda semana</title>
+<meta name="description" content="Carteiras antigas de Bitcoin paradas há 5 anos ou mais, com saldo e tempo sem gastar. Atualizado automaticamente toda semana. Alertas no Telegram quando uma delas se mexe.">
+<meta property="og:title" content="Carteiras dormentes de Bitcoin">
+<meta property="og:description" content="{{N}} carteiras paradas há 5+ anos, somando {{TOTAL}} BTC. Alertas no Telegram quando alguma se mexe.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--txt:#1a2233;--mut:#5d6b82;--bd:#dde3ee;--ac:#f7931a;--lk:#1a5fb4}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1426;--card:#121d33;--txt:#e8eefb;--mut:#9db0d0;--bd:#24334f;--lk:#7fb2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.card b{display:block;font-size:1.35rem}
+.card span{color:var(--mut);font-size:.85rem}
+.cta{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px;margin-bottom:20px}
+.tabela{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{cursor:pointer;color:var(--mut);font-size:.85rem;user-select:none}
+tr:last-child td{border-bottom:0}
+a{color:var(--lk)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.nota{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Carteiras dormentes de Bitcoin</h1>
+<p class="sub">Carteiras com saldo que não gastam nada há {{ANOS}} anos ou mais. Atualizado em {{DATA}}.</p>
+<div class="cards">
+<div class="card"><b>{{N}}</b><span>carteiras monitoradas</span></div>
+<div class="card"><b>{{TOTAL}} BTC</b><span>saldo somado{{TOTAL_BRL}}</span></div>
+<div class="card"><b>{{VELHA}} anos</b><span>a mais antiga parada</span></div>
+</div>
+{{CTA}}
+<div class="tabela"><table id="t">
+<thead><tr><th>#</th><th>Endereço</th><th data-k="1">Saldo (BTC)</th><th data-k="2">≈ R$</th><th data-k="3">Parada há (anos)</th></tr></thead>
+<tbody>
+{{LINHAS}}
+</tbody></table></div>
+<p class="nota">Dormente = carteira que não gasta (receber depósitos não conta) há {{ANOS}} anos ou mais. Dados da blockchain pública, via Blockstream. Carteira parada não é carteira abandonada: muitas podem ser reservas guardadas de propósito, e ninguém acessa esses fundos sem a chave privada. Conteúdo informativo, não é recomendação de investimento.</p>
+</main>
+<script>
+(function(){var t=document.getElementById('t'),b=t.tBodies[0],dir={};
+t.tHead.addEventListener('click',function(e){var th=e.target.closest('th');if(!th||!th.dataset.k)return;
+var k=+th.dataset.k;dir[k]=!dir[k];var rows=[].slice.call(b.rows);
+rows.sort(function(x,y){return(dir[k]?1:-1)*(+x.cells[k+1].dataset.v-+y.cells[k+1].dataset.v)});
+rows.forEach(function(r,i){r.cells[0].textContent=i+1;b.appendChild(r)})})})();
+</script>
+</body>
+</html>
+"""
+
+
+def gerar_pagina(dorm, price, years, hoje):
+    """Gera docs/index.html (publicável com o GitHub Pages)."""
+    total = sum(b for _, b, _ in dorm)
+    velha = max(i for _, _, i in dorm)
+    linhas = []
+    for n, (addr, bal, idle) in enumerate(sorted(dorm, key=lambda x: x[1], reverse=True), 1):
+        brl = bal * price if price else 0
+        brl_txt = f"{fmt_num(brl)}" if price else "-"
+        e = html.escape(addr)
+        linhas.append(
+            f'<tr><td>{n}</td><td><a href="https://blockstream.info/address/{e}" target="_blank" rel="noopener">'
+            f'<code title="{e}">{e[:8]}…{e[-6:]}</code></a></td>'
+            f'<td data-v="{bal:.4f}">{fmt_num(bal, 2)}</td>'
+            f'<td data-v="{brl:.0f}">{brl_txt}</td>'
+            f'<td data-v="{idle:.2f}">{fmt_num(idle, 1)}</td></tr>'
+        )
+    canal = canal_id().lstrip("@")
+    cta = (
+        f'<a class="cta" href="https://t.me/{html.escape(canal)}">🔔 Receber alertas no Telegram</a>' if canal else ""
+    )
+    total_brl = f" (≈ R$ {fmt_num(total * price / 1e9, 1)} bilhões)" if price else ""
+    pagina = PAGINA_MODELO
+    for chave, valor in {
+        "{{N}}": str(len(dorm)),
+        "{{TOTAL}}": fmt_num(total, 0),
+        "{{TOTAL_BRL}}": total_brl,
+        "{{VELHA}}": fmt_num(velha, 1),
+        "{{ANOS}}": fmt_num(years, 0),
+        "{{DATA}}": hoje,
+        "{{CTA}}": cta,
+        "{{LINHAS}}": "\n".join(linhas),
+    }.items():
+        pagina = pagina.replace(chave, valor)
+    PAGINA.parent.mkdir(parents=True, exist_ok=True)
+    PAGINA.write_text(pagina, encoding="utf-8")
+    return PAGINA
+
+
 def cmd_resumo(args):
     """Resumo semanal das carteiras dormentes (usa o state.json para a idade, 1 consulta por carteira)."""
     state = load_state()
@@ -380,7 +508,10 @@ def cmd_resumo(args):
         anterior = set(json.loads(RESUMO_FILE.read_text()).get("dormentes", []))
     atuais = {a for a, _, _ in dorm}
     acordaram = sorted(anterior - atuais) if anterior is not None else None
-    msg = mensagem_resumo(dorm, btc_price_brl(), args.years, acordaram)
+    price = btc_price_brl()
+    msg = mensagem_resumo(dorm, price, args.years, acordaram)
+    hoje = datetime.now(timezone.utc).strftime("%d/%m/%Y")
+    gerar_pagina(dorm, price, args.years, hoje)
     notify(msg, canal=args.canal)
     RESUMO_FILE.write_text(
         json.dumps({"data": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "dormentes": sorted(atuais)}, indent=2)
